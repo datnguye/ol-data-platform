@@ -38,7 +38,8 @@ models:
     description: str, unit, context or materials
     tests:
     - accepted_values:
-        values: [unit, context, materials]
+        arguments:
+          values: [unit, context, materials]
   - name: scope_title
     description: str, the sequential's title or the scope's name
   - name: scope_position
@@ -60,7 +61,8 @@ models:
     description: str, the text as the extractor reads it
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [platform, courserun_readable_id, scope_id, source_ref]
+      arguments:
+        column_list: [platform, courserun_readable_id, scope_id, source_ref]
 
 - name: int__courseware__ocw_files
   description: One row per page and resource int__ocw__content_files has for the OCW
@@ -155,7 +157,8 @@ models:
       or <td> tag)
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [page_key, table_index, row_index]
+      arguments:
+        column_list: [page_key, table_index, row_index]
 
 - name: int__courseware__ocw_resources
   description: The resources in int__courseware__ocw_files that int__courseware__extraction_sources
@@ -189,7 +192,8 @@ models:
     description: str, video_transcript for a video or transcript file, else document
     tests:
     - accepted_values:
-        values: [video_transcript, document]
+        arguments:
+          values: [video_transcript, document]
 
 - name: int__courseware__extractions
   description: Every claim extraction, and whether it is current, the one its scope
@@ -407,7 +411,8 @@ models:
     description: str, excluded_by_rule or flagged_by_model
     tests:
     - accepted_values:
-        values: [excluded_by_rule, flagged_by_model]
+        arguments:
+          values: [excluded_by_rule, flagged_by_model]
   - name: is_excluded_by_rule
     description: boolean, courseware_answer_key reads the document as an answer key
   - name: is_flagged_by_model
@@ -422,7 +427,8 @@ models:
     description: timestamp, when the flag was recorded for the source
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [platform, courserun_readable_id, source_ref]
+      arguments:
+        column_list: [platform, courserun_readable_id, source_ref]
 
 - name: int__courseware__claims
   description: Every extracted claim with its scope, extractor version, evidence counts
@@ -515,7 +521,8 @@ models:
       records decisions
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [extraction_key, claim_ordinal]
+      arguments:
+        column_list: [extraction_key, claim_ordinal]
 
 - name: int__courseware__extraction_allowlist
   description: One row per course run that courseware_extraction_allowlist approves
@@ -555,7 +562,8 @@ models:
     - not_null
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [platform, courserun_readable_id]
+      arguments:
+        column_list: [platform, courserun_readable_id]
 
 - name: int__courseware__concept_mentions
   description: One row per (current verified claim, concept label) it names, including
@@ -702,7 +710,8 @@ models:
     description: str, active, merged or deprecated
     tests:
     - accepted_values:
-        values: [active, merged, deprecated]
+        arguments:
+          values: [active, merged, deprecated]
   - name: merged_into_concept_id
     description: str, the active concept a merged one redirects to
   - name: minted_label
@@ -778,7 +787,8 @@ models:
     description: str, primary or split
     tests:
     - accepted_values:
-        values: [primary, split]
+        arguments:
+          values: [primary, split]
   - name: sense_gloss
     description: str, what the label means in this sense
   - name: added_run_id
@@ -787,7 +797,8 @@ models:
     description: str, the newest resolution run, whose snapshot this is
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [concept_label_key, concept_id]
+      arguments:
+        column_list: [concept_label_key, concept_id]
 
 - name: int__courseware__concept_sense_assignments
   description: Which sense of its label each course run uses, from the newest resolution
@@ -812,7 +823,8 @@ models:
     description: str, assigned or needs_review
     tests:
     - accepted_values:
-        values: [assigned, needs_review]
+        arguments:
+          values: [assigned, needs_review]
   - name: assignment_source
     description: str, single_sense, context_selected, new_sense or unsure
   - name: assigned_run_id
@@ -821,7 +833,8 @@ models:
     description: str, the newest resolution run, whose snapshot this is
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [concept_label_key, platform, courserun_readable_id]
+      arguments:
+        column_list: [concept_label_key, platform, courserun_readable_id]
 
 - name: int__courseware__learn_course_runs
   description: For each course Learn lists, the source-eligible run with the newest
@@ -847,7 +860,8 @@ models:
     description: str, the extracted run
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [etl_source, readable_id]
+      arguments:
+        column_list: [etl_source, readable_id]
 
 - name: int__courseware__resolved_concept_mentions
   description: Concept mentions with the concept their course run's sense of the label
@@ -908,7 +922,8 @@ models:
     description: str, broader, close or related
     tests:
     - accepted_values:
-        values: [broader, close, related]
+        arguments:
+          values: [broader, close, related]
   - name: proposed_run_id
     description: str, the resolution run that first proposed the relation
   - name: proposed_at
@@ -943,12 +958,14 @@ models:
     description: str, broader, close, related, builds_on, practiced_with or complements
     tests:
     - accepted_values:
-        values: [broader, close, related, builds_on, practiced_with, complements]
+        arguments:
+          values: [broader, close, related, builds_on, practiced_with, complements]
   - name: evidence_source
     description: str, adjudication, course_sequence, co_taught or co_assessed
     tests:
     - accepted_values:
-        values: [adjudication, course_sequence, co_taught, co_assessed]
+        arguments:
+          values: [adjudication, course_sequence, co_taught, co_assessed]
   - name: platform
     description: str, the course run's platform; null for adjudication
   - name: courserun_readable_id
@@ -1015,7 +1032,8 @@ models:
     description: boolean, any of the four flags
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [pattern_key, tagged_concept_id]
+      arguments:
+        column_list: [pattern_key, tagged_concept_id]
 
 - name: int__courseware__concept_tags
   description: Every dictionary mention candidate of a known concept in courseware
@@ -1053,12 +1071,14 @@ models:
     description: str, label, full_name, abbreviation, without_qualifier or plural
     tests:
     - accepted_values:
-        values: [label, full_name, abbreviation, without_qualifier, plural]
+        arguments:
+          values: [label, full_name, abbreviation, without_qualifier, plural]
   - name: match_mode
     description: str, caseless or case_sensitive
     tests:
     - accepted_values:
-        values: [caseless, case_sensitive]
+        arguments:
+          values: [caseless, case_sensitive]
   - name: is_short
     description: boolean, the phrase is shorter than the case-sensitive threshold
   - name: is_qualified
@@ -1077,7 +1097,8 @@ models:
       has decided the label's sense in this run)
     tests:
     - accepted_values:
-        values: [course_sense, needs_review, candidate]
+        arguments:
+          values: [course_sense, needs_review, candidate]
   - name: matched_text
     description: str, the text as it appears in the source
   - name: char_start
@@ -1107,7 +1128,8 @@ models:
     description: int, claims naming the concept that quote the source
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [platform, courserun_readable_id, scope_id, source_ref, concept_id]
+      arguments:
+        column_list: [platform, courserun_readable_id, scope_id, source_ref, concept_id]
 
 - name: int__courseware__concept_tagging_fan_out
   description: Per dictionary phrase and concept, how many mentions the newest tagging
@@ -1174,7 +1196,8 @@ models:
       concept
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [pattern_key, concept_id]
+      arguments:
+        column_list: [pattern_key, concept_id]
 
 - name: int__courseware__extraction_source_checksums
   description: One row per course run in int__courseware__extraction_sources that
@@ -1216,7 +1239,8 @@ models:
     - not_null
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [platform, courserun_readable_id]
+      arguments:
+        column_list: [platform, courserun_readable_id]
 
 - name: int__courseware__source_eligibility
   description: Whether each extracted course run's material may reach a learner-facing
@@ -1243,7 +1267,8 @@ models:
     description: str, md5 of the whole policy, the same on every row
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [platform, courserun_readable_id]
+      arguments:
+        column_list: [platform, courserun_readable_id]
 
 - name: int__courseware__release_concepts
   description: The concepts the next knowledge release would publish, from the newest
@@ -1345,7 +1370,8 @@ models:
       checks it against int__courseware__release_manifest and does not copy it
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [etl_source, readable_id]
+      arguments:
+        column_list: [etl_source, readable_id]
 
 - name: int__courseware__release_resource_concepts
   description: Each Learn course's concepts by id as the next knowledge release would
@@ -1388,7 +1414,8 @@ models:
       checks it against int__courseware__release_manifest and does not copy it
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [etl_source, readable_id, concept_id, relation, requirement_source]
+      arguments:
+        column_list: [etl_source, readable_id, concept_id, relation, requirement_source]
 
 - name: int__courseware__release_manifest
   description: One row binding what the next knowledge release would be built from,

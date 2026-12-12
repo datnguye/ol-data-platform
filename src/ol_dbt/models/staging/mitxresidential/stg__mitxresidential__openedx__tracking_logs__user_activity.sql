@@ -11,7 +11,9 @@
     'useractivity_event_type', 'useractivity_event_object', 'useractivity_timestamp'],
     incremental_strategy='delete+insert',
     on_schema_change='append_new_columns',
-    views_enabled=false
+    **({
+        'views_enabled': false
+    } if target.type != 'duckdb' else {})
 ) }}
 
 {{ stg_openedx_tracking_logs_user_activity(

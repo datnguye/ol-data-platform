@@ -73,7 +73,8 @@ models:
       on any platform.
     tests:
     - dbt_utils.expression_is_true:
-        expression: is null or trim(user_full_name) <> ''
+        arguments:
+          expression: is null or trim(user_full_name) <> ''
   - name: user_email
     description: str, email on MITx Online
     tests:

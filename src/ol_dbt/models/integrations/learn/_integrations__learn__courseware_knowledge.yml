@@ -40,7 +40,8 @@ models:
     description: str, markdown rendered from the arrays in this row
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [etl_source, readable_id]
+      arguments:
+        column_list: [etl_source, readable_id]
 
 - name: integrations__learn__resource_concepts
   description: Which concepts each Learn course teaches, reviews, uses, assesses or
@@ -87,7 +88,8 @@ models:
     description: int, the first scope in the run that supports the relation
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [etl_source, readable_id, concept_id, relation, requirement_source]
+      arguments:
+        column_list: [etl_source, readable_id, concept_id, relation, requirement_source]
 
 - name: integrations__learn__concepts
   description: Learner-facing concepts with their descriptions and course counts,

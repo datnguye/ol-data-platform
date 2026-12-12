@@ -18,7 +18,9 @@
     unique_key="resource_event_uuid",
     incremental_strategy="delete+insert",
     on_schema_change="append_new_columns",
-    views_enabled=false
+    **({
+        'views_enabled': false
+    } if target.type != 'duckdb' else {})
 ) }}
 
 {%- set stored_load_id = stored_dlt_load_id('resource_event_load_id') %}

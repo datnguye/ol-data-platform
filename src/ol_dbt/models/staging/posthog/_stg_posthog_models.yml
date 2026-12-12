@@ -131,7 +131,8 @@ models:
     tests:
     - not_null
     - accepted_values:
-        values: ['resource.id', 'learning_resource_id']
+        arguments:
+          values: ['resource.id', 'learning_resource_id']
   - name: is_learning_resource_drawer_view
     description: >
       boolean, true for `lrd_view`, the event MIT Learn's resource drawer fires

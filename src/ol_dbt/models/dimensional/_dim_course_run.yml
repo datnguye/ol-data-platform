@@ -10,11 +10,13 @@ models:
     with start/end dates, enrollment windows, etc.
   tests:
   - dbt_utils.unique_combination_of_columns:
-      combination_of_columns:
-      - platform
-      - courserun_readable_id
-      - is_current
-      where: "is_current = true"
+      arguments:
+        combination_of_columns:
+        - platform
+        - courserun_readable_id
+        - is_current
+      config:
+        where: "is_current = true"
   config:
     tags: [qa_scheduled]
     meta:
@@ -72,16 +74,19 @@ models:
         config:
           severity: warn
     - relationships:
-        to: ref('dim_course')
-        field: course_pk
-        where: "course_fk is not null"
+        arguments:
+          to: ref('dim_course')
+          field: course_pk
+        config:
+          where: "course_fk is not null"
   - name: platform_fk
     description: Foreign key to dim_platform, resolved from the platform string
     tests:
     - not_null
     - relationships:
-        to: ref('dim_platform')
-        field: platform_pk
+        arguments:
+          to: ref('dim_platform')
+          field: platform_pk
   - name: platform
     description: Platform identifier string
     tests:
@@ -97,16 +102,20 @@ models:
     description: Foreign key to dim_date for course run start date
     tests:
     - relationships:
-        to: ref('dim_date')
-        field: date_key
-        where: "courserun_start_date_key is not null"
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+        config:
+          where: "courserun_start_date_key is not null"
   - name: courserun_end_date_key
     description: Foreign key to dim_date for course run end date
     tests:
     - relationships:
-        to: ref('dim_date')
-        field: date_key
-        where: "courserun_end_date_key is not null and courserun_end_date_key <= 20991231"
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+        config:
+          where: "courserun_end_date_key is not null and courserun_end_date_key <= 20991231"
   - name: enrollment_start_date_key
     description: Foreign key to dim_date for enrollment period start
   - name: enrollment_end_date_key

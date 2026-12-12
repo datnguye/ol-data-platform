@@ -115,8 +115,9 @@ models:
     tests:
     - not_null
     - relationships:
-        to: ref('integrations__learn__podcasts')
-        field: readable_id
+        arguments:
+          to: ref('integrations__learn__podcasts')
+          field: readable_id
   - name: title
     description: Episode title.
   - name: description
@@ -212,8 +213,9 @@ models:
     tests:
     - not_null
     - relationships:
-        to: ref('integrations__learn__youtube_channels')
-        field: channel_id
+        arguments:
+          to: ref('integrations__learn__youtube_channels')
+          field: channel_id
   - name: title
     description: Playlist title (snippet.title).
     tests: [not_null]
@@ -253,17 +255,20 @@ models:
     are excluded, and position counts only the videos that remain.
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [playlist_readable_id, video_readable_id]
+      arguments:
+        column_list: [playlist_readable_id, video_readable_id]
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [playlist_readable_id, position]
+      arguments:
+        column_list: [playlist_readable_id, position]
   columns:
   - name: playlist_readable_id
     description: The playlist's readable_id.
     tests:
     - not_null
     - relationships:
-        to: ref('integrations__learn__youtube_playlists')
-        field: readable_id
+        arguments:
+          to: ref('integrations__learn__youtube_playlists')
+          field: readable_id
   - name: video_readable_id
     description: The video's readable_id (its YouTube id).
     tests: [not_null]

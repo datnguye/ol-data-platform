@@ -2,7 +2,9 @@
     materialized="incremental",
     unique_key="blockcompletion_id",
     incremental_strategy='delete+insert',
-    views_enabled=false
+    **({
+        'views_enabled': false
+    } if target.type != 'duckdb' else {})
 ) }}
 
 {{ stg_openedx_blockcompletion('raw__mitx__openedx__mysql__completion_blockcompletion') }}

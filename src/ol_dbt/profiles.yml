@@ -8,6 +8,12 @@ open_learning:
       type: duckdb
       path: ':memory:'
       threads: 1
+    # Local DuckDB: parse, compile and docs without a warehouse, on dbt 1.x or v2.
+    #   dbt parse --target duckdb [--generate-info-schema]   (dbt v2)
+    duckdb:
+      type: duckdb
+      path: target/ol_dbt.duckdb
+      threads: 4
     qa:
       type: trino
       method: ldap

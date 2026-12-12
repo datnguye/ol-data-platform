@@ -2549,9 +2549,10 @@ models:
       row was never ordered.
   tests:
   - dbt_utils.unique_combination_of_columns:
-      combination_of_columns:
-      - contract_id
-      - program_id
+      arguments:
+        combination_of_columns:
+        - contract_id
+        - program_id
 
 - name: stg__mitxonline__app__postgres__b2b_userb2bcontract
   description: MITx Online B2B learner-to-contract memberships, with the learner's
@@ -2593,9 +2594,10 @@ models:
     description: ISO-8601 timestamp when the membership was last saved
   tests:
   - dbt_utils.unique_combination_of_columns:
-      combination_of_columns:
-      - user_id
-      - contract_id
+      arguments:
+        combination_of_columns:
+        - user_id
+        - contract_id
 
 - name: stg__mitxonline__app__postgres__b2b_userorganization
   description: MITx Online B2B user-to-organization membership records

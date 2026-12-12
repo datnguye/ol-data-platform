@@ -1783,8 +1783,9 @@ models:
     joined through their shared MITx Online account.
   tests:
   - dbt_utils.expression_is_true:
-      expression: edxorg_user_id is not null or mitlearn_application_user_id is not
-        null
+      arguments:
+        expression: edxorg_user_id is not null or mitlearn_application_user_id is not
+          null
   config:
     meta:
       qa_branches:

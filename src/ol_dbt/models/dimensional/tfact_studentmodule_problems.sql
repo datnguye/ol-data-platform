@@ -4,10 +4,12 @@
     incremental_strategy='delete+insert',
     on_schema_change='append_new_columns',
     partition_by=(['platform'] if target.type == 'starrocks' else none),
-    properties=(
+    **({
+        'properties': (
         none if target.type == 'starrocks'
         else {"partitioning": "ARRAY['platform']"}
-    ),
+    )
+    } if target.type != 'duckdb' else {})
 ) }}
 
 -- Precompute incremental watermarks once (1 scan instead of 6)

@@ -43,7 +43,8 @@ models:
     tests:
     - not_null
     - accepted_values:
-        values: ['mitxonline', 'mitxpro']
+        arguments:
+          values: ['mitxonline', 'mitxpro']
 
 - name: bridge_organization_courserun
   description: >
@@ -52,10 +53,11 @@ models:
     Grain: one row per (organization, contract, course_run).
   tests:
   - dbt_utils.unique_combination_of_columns:
-      combination_of_columns:
-      - organization_fk
-      - contract_fk
-      - courserun_fk
+      arguments:
+        combination_of_columns:
+        - organization_fk
+        - contract_fk
+        - courserun_fk
   config:
     tags: [qa_scheduled]
     meta:
@@ -76,19 +78,22 @@ models:
     tests:
     - not_null
     - relationships:
-        to: ref('dim_organization')
-        field: organization_pk
+        arguments:
+          to: ref('dim_organization')
+          field: organization_pk
   - name: contract_fk
     description: Foreign key to dim_contract.contract_pk.
     tests:
     - not_null
     - relationships:
-        to: ref('dim_contract')
-        field: contract_pk
+        arguments:
+          to: ref('dim_contract')
+          field: contract_pk
   - name: courserun_fk
     description: Foreign key to dim_course_run.courserun_pk.
     tests:
     - not_null
     - relationships:
-        to: ref('dim_course_run')
-        field: courserun_pk
+        arguments:
+          to: ref('dim_course_run')
+          field: courserun_pk

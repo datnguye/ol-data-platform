@@ -1,13 +1,15 @@
 {{ config (
     materialized='table',
     partition_by=(['organization_key'] if target.type == 'starrocks' else none),
-    properties=(
+    **({
+        'properties': (
       none if target.type == 'starrocks'
       else {
         "format": "'PARQUET'",
         "partitioning": "ARRAY['organization_key']",
       }
     )
+    } if target.type != 'duckdb' else {})
 )
 }}
 

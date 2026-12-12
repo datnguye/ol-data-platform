@@ -20,9 +20,11 @@
     materialized="incremental",
     unique_key=['user_id', 'program_uuid', 'courserun_readable_id'],
     incremental_strategy='insert_then_delete',
-    build_version_column='learnerreport_build_version',
     on_schema_change='append_new_columns',
-    views_enabled=false
+    meta={'build_version_column': 'learnerreport_build_version'},
+    **({
+        'views_enabled': false
+    } if target.type != 'duckdb' else {})
 ) }}
 
 {%- set stored_load_id = stored_dlt_load_id('learnerreport_load_id') %}

@@ -9,9 +9,10 @@ models:
     MicroMasters, Professional Certificates, and other program types.
   tests:
   - dbt_utils.unique_combination_of_columns:
-      combination_of_columns:
-      - source_id
-      - platform_code
+      arguments:
+        combination_of_columns:
+        - source_id
+        - platform_code
   config:
     tags: [qa_scheduled]
     meta:
@@ -107,8 +108,9 @@ models:
     description: Foreign key to dim_date for published date
     tests:
     - relationships:
-        to: ref('dim_date')
-        field: date_key
+        arguments:
+          to: ref('dim_date')
+          field: date_key
   - name: enrollment_start_date
     description: Program enrollment start date
   - name: enrollment_end_date

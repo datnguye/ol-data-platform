@@ -13,10 +13,11 @@ models:
     assert_tfact_enrollment_has_no_keys_gone_from_source fails.
   tests:
   - dbt_utils.unique_combination_of_columns:
-      combination_of_columns:
-      - enrollment_id
-      - platform
-      - enrollment_type
+      arguments:
+        combination_of_columns:
+        - enrollment_id
+        - platform
+        - enrollment_type
   config:
     tags: [qa_scheduled]
     meta:
@@ -60,7 +61,8 @@ models:
     tests:
     - not_null
     - accepted_values:
-        values: ['course', 'program']
+        arguments:
+          values: ['course', 'program']
     config:
       meta:
         openmetadata:
@@ -73,19 +75,22 @@ models:
       source has no enrollment timestamp.
     tests:
     - not_null:
-        where: "platform != 'global_alumni'"
+        config:
+          where: "platform != 'global_alumni'"
     - relationships:
-        to: ref('dim_date')
-        field: date_key
+        arguments:
+          to: ref('dim_date')
+          field: date_key
   - name: user_fk
     description: Foreign key to dim_user
     tests:
     - relationships:
-        to: ref('dim_user')
-        field: user_pk
-        where: "user_fk is not null"
+        arguments:
+          to: ref('dim_user')
+          field: user_pk
         config:
           severity: warn
+          where: "user_fk is not null"
     config:
       meta:
         openmetadata:
@@ -95,8 +100,9 @@ models:
     description: Foreign key to dim_course_run (null for program enrollments)
     tests:
     - relationships:
-        to: ref('dim_course_run')
-        field: courserun_pk
+        arguments:
+          to: ref('dim_course_run')
+          field: courserun_pk
   - name: program_fk
     description: >
       Foreign key to dim_program. Null for most course enrollments (courserun_fk is
@@ -114,15 +120,17 @@ models:
       membership. Always populated for program enrollments (enrollment_type = 'program').
     tests:
     - relationships:
-        to: ref('dim_program')
-        field: program_pk
+        arguments:
+          to: ref('dim_program')
+          field: program_pk
   - name: platform_fk
     description: Foreign key to dim_platform
     tests:
     - not_null
     - relationships:
-        to: ref('dim_platform')
-        field: platform_pk
+        arguments:
+          to: ref('dim_platform')
+          field: platform_pk
   - name: contract_fk
     description: Foreign key to dim_contract. The MITx Online B2B contract the learner
       enrolled under, from the enrollment's own b2b_contract_id. Null for a non-B2B
@@ -131,8 +139,9 @@ models:
       enrollment to a contract.
     tests:
     - relationships:
-        to: ref('dim_contract')
-        field: contract_pk
+        arguments:
+          to: ref('dim_contract')
+          field: contract_pk
   - name: platform
     description: Platform identifier string
     tests:
@@ -198,7 +207,8 @@ models:
       downgrade still counts here (is_paid on the order is what catches that one).
     tests:
     - not_null:
-        where: "enrollment_mode = 'verified'"
+        config:
+          where: "enrollment_mode = 'verified'"
 
 - name: tfact_enrollment_order
   description: >
@@ -237,8 +247,9 @@ models:
     - unique
     - not_null
     - relationships:
-        to: ref('tfact_enrollment')
-        field: enrollment_key
+        arguments:
+          to: ref('tfact_enrollment')
+          field: enrollment_key
   - name: order_fk
     description: >
       Foreign key to tfact_order.order_key for the resolved order line. Consumers
@@ -250,9 +261,11 @@ models:
       purchase).
     tests:
     - relationships:
-        to: ref('tfact_order')
-        field: order_key
-        where: "order_fk is not null"
+        arguments:
+          to: ref('tfact_order')
+          field: order_key
+        config:
+          where: "order_fk is not null"
   - name: order_id
     description: Source system order ID for the resolved order. Null when no order
       could be resolved (e.g. free/audit enrollments with no purchase).
@@ -267,20 +280,22 @@ models:
     description: Foreign key to dim_discount for the resolved order
     tests:
     - relationships:
-        to: ref('dim_discount')
-        field: discount_pk
-        where: "discount_fk is not null"
+        arguments:
+          to: ref('dim_discount')
+          field: discount_pk
         config:
           severity: warn
+          where: "discount_fk is not null"
   - name: discount_type_fk
     description: Foreign key to dim_discount_type for the resolved order
     tests:
     - relationships:
-        to: ref('dim_discount_type')
-        field: discount_type_pk
-        where: "discount_type_fk is not null"
+        arguments:
+          to: ref('dim_discount_type')
+          field: discount_type_pk
         config:
           severity: warn
+          where: "discount_type_fk is not null"
   - name: line_price
     description: Price of the resolved order line, used as unit_price downstream
   - name: deferred_from_courserun_readable_id
@@ -299,11 +314,12 @@ models:
       order or it used no coupon.
     tests:
     - relationships:
-        to: ref('dim_discount')
-        field: discount_pk
-        where: "program_discount_fk is not null"
+        arguments:
+          to: ref('dim_discount')
+          field: discount_pk
         config:
           severity: warn
+          where: "program_discount_fk is not null"
   - name: is_paid
     description: >
       Whether an order pays for this enrollment. This is a commerce fact,
@@ -336,10 +352,11 @@ models:
     but not the order's coupon.
   tests:
   - dbt_utils.unique_combination_of_columns:
-      combination_of_columns:
-      - order_id
-      - line_id
-      - platform
+      arguments:
+        combination_of_columns:
+        - order_id
+        - line_id
+        - platform
   config:
     meta:
       qa_branches:
@@ -373,40 +390,45 @@ models:
     tests:
     - not_null
     - relationships:
-        to: ref('dim_date')
-        field: date_key
+        arguments:
+          to: ref('dim_date')
+          field: date_key
   - name: order_updated_date_key
     description: Foreign key to dim_date for order last update date
     tests:
     - relationships:
-        to: ref('dim_date')
-        field: date_key
+        arguments:
+          to: ref('dim_date')
+          field: date_key
   - name: user_fk
     description: Foreign key to dim_user
     tests:
     - relationships:
-        to: ref('dim_user')
-        field: user_pk
-        where: "user_fk is not null"
+        arguments:
+          to: ref('dim_user')
+          field: user_pk
         config:
           severity: warn
+          where: "user_fk is not null"
   - name: platform_fk
     description: Foreign key to dim_platform
     tests:
     - not_null
     - relationships:
-        to: ref('dim_platform')
-        field: platform_pk
+        arguments:
+          to: ref('dim_platform')
+          field: platform_pk
   - name: product_fk
     description: Foreign key to dim_product (current version of the product on this
       line)
     tests:
     - relationships:
-        to: ref('dim_product')
-        field: product_pk
-        where: "product_fk is not null"
+        arguments:
+          to: ref('dim_product')
+          field: product_pk
         config:
           severity: warn
+          where: "product_fk is not null"
   - name: discount_fk
     description: >
       Foreign key to dim_discount (null when no discount applied on this line).
@@ -420,9 +442,11 @@ models:
       — dropping it would take tfact_order out of that repair.
     tests:
     - relationships:
-        to: ref('dim_discount')
-        field: discount_pk
-        where: "discount_fk is not null"
+        arguments:
+          to: ref('dim_discount')
+          field: discount_pk
+        config:
+          where: "discount_fk is not null"
   - name: platform
     description: Platform identifier string
     tests:
@@ -469,9 +493,11 @@ models:
       or order is not taxable)
     tests:
     - relationships:
-        to: ref('dim_tax_rate')
-        field: tax_rate_pk
-        where: "tax_rate_fk is not null"
+        arguments:
+          to: ref('dim_tax_rate')
+          field: tax_rate_pk
+        config:
+          where: "tax_rate_fk is not null"
   - name: order_reference_number
     description: Order reference/confirmation number
   - name: order_updated_on
@@ -491,9 +517,10 @@ models:
     takes is_successful and transaction_type together, as refunds are rows here too.
   tests:
   - dbt_utils.unique_combination_of_columns:
-      combination_of_columns:
-      - payment_id
-      - platform
+      arguments:
+        combination_of_columns:
+        - payment_id
+        - platform
   config:
     meta:
       qa_branches:
@@ -524,8 +551,9 @@ models:
     tests:
     - not_null
     - relationships:
-        to: ref('dim_date')
-        field: date_key
+        arguments:
+          to: ref('dim_date')
+          field: date_key
   - name: user_fk
     description: >
       Foreign key to dim_user. The payment's order_id finds the order's purchaser
@@ -536,18 +564,20 @@ models:
     # warn until the post-cutover full refresh clears the user_fk values this table
     # persisted under the old email-derived key; raise to error afterwards.
     - relationships:
-        to: ref('dim_user')
-        field: user_pk
-        where: "user_fk is not null"
+        arguments:
+          to: ref('dim_user')
+          field: user_pk
         config:
           severity: warn
+          where: "user_fk is not null"
   - name: platform_fk
     description: Foreign key to dim_platform
     tests:
     - not_null
     - relationships:
-        to: ref('dim_platform')
-        field: platform_pk
+        arguments:
+          to: ref('dim_platform')
+          field: platform_pk
   - name: platform
     description: Platform identifier string
     tests:
@@ -563,9 +593,11 @@ models:
       payments where Cybersource does not return a req_payment_method value.
     tests:
     - relationships:
-        to: ref('dim_payment_method')
-        field: payment_method_pk
-        where: "payment_method_fk is not null"
+        arguments:
+          to: ref('dim_payment_method')
+          field: payment_method_pk
+        config:
+          where: "payment_method_fk is not null"
   - name: transaction_amount
     description: >
       Transaction amount (additive measure). xPRO reads the processor's req_amount.
@@ -614,10 +646,11 @@ models:
     pair.
   tests:
   - dbt_utils.unique_combination_of_columns:
-      combination_of_columns:
-      - certificate_id
-      - platform
-      - certificate_scope
+      arguments:
+        combination_of_columns:
+        - certificate_id
+        - platform
+        - certificate_scope
   - dbt_utils.unique_combination_of_columns:
       arguments:
         combination_of_columns:
@@ -670,48 +703,54 @@ models:
       number of program certificates have null issued dates in edx.org source data
     tests:
     - relationships:
-        to: ref('dim_date')
-        field: date_key
+        arguments:
+          to: ref('dim_date')
+          field: date_key
   - name: user_fk
     description: Foreign key to dim_user
     tests:
     - relationships:
-        to: ref('dim_user')
-        field: user_pk
-        where: "user_fk is not null"
+        arguments:
+          to: ref('dim_user')
+          field: user_pk
         config:
           severity: warn
+          where: "user_fk is not null"
   - name: courserun_fk
     description: Foreign key to dim_course_run (null for program certificates)
     tests:
     - relationships:
-        to: ref('dim_course_run')
-        field: courserun_pk
-        where: "courserun_fk is not null"
+        arguments:
+          to: ref('dim_course_run')
+          field: courserun_pk
         config:
           severity: warn
+          where: "courserun_fk is not null"
   - name: program_fk
     description: Foreign key to dim_program (null for course certificates)
     tests:
     - relationships:
-        to: ref('dim_program')
-        field: program_pk
-        where: "program_fk is not null"
+        arguments:
+          to: ref('dim_program')
+          field: program_pk
         config:
           severity: warn
+          where: "program_fk is not null"
   - name: platform_fk
     description: Foreign key to dim_platform
     tests:
     - not_null
     - relationships:
-        to: ref('dim_platform')
-        field: platform_pk
+        arguments:
+          to: ref('dim_platform')
+          field: platform_pk
   - name: certificate_type_fk
     description: Foreign key to dim_certificate_type
     tests:
     - relationships:
-        to: ref('dim_certificate_type')
-        field: certificate_type_pk
+        arguments:
+          to: ref('dim_certificate_type')
+          field: certificate_type_pk
   - name: platform
     description: Platform identifier string
     tests:
@@ -727,7 +766,8 @@ models:
     tests:
     - not_null
     - accepted_values:
-        values: ['course', 'program']
+        arguments:
+          values: ['course', 'program']
     config:
       meta:
         openmetadata:
@@ -776,9 +816,10 @@ models:
     and grade_created_on are null for edX.org rows.
   tests:
   - dbt_utils.unique_combination_of_columns:
-      combination_of_columns:
-      - grade_id
-      - platform
+      arguments:
+        combination_of_columns:
+        - grade_id
+        - platform
   - dbt_utils.unique_combination_of_columns:
       arguments:
         combination_of_columns:
@@ -820,40 +861,46 @@ models:
       Null for edX.org rows where grade timestamps are unavailable.
     tests:
     - relationships:
-        to: ref('dim_date')
-        field: date_key
-        where: "grade_date_key is not null"
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+        config:
+          where: "grade_date_key is not null"
   - name: user_fk
     description: Foreign key to dim_user
     tests:
     - relationships:
-        to: ref('dim_user')
-        field: user_pk
-        where: "user_fk is not null"
+        arguments:
+          to: ref('dim_user')
+          field: user_pk
         config:
           severity: warn
+          where: "user_fk is not null"
   - name: courserun_fk
     description: Foreign key to dim_course_run
     tests:
     - relationships:
-        to: ref('dim_course_run')
-        field: courserun_pk
-        where: "courserun_fk is not null"
+        arguments:
+          to: ref('dim_course_run')
+          field: courserun_pk
         config:
           severity: warn
+          where: "courserun_fk is not null"
   - name: platform_fk
     description: Foreign key to dim_platform
     tests:
     - not_null
     - relationships:
-        to: ref('dim_platform')
-        field: platform_pk
+        arguments:
+          to: ref('dim_platform')
+          field: platform_pk
   - name: platform
     description: Platform identifier string (mitxonline, mitxpro, edxorg, residential)
     tests:
     - not_null
     - accepted_values:
-        values: ['mitxonline', 'mitxpro', 'edxorg', 'residential']
+        arguments:
+          values: ['mitxonline', 'mitxpro', 'edxorg', 'residential']
     config:
       meta:
         openmetadata:

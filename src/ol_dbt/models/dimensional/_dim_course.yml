@@ -18,16 +18,16 @@ models:
     identical — exactly one row is retained per course_readable_id.
   config:
     tags: [qa_scheduled]
-  meta:
-    qa_branches:
-    - edxorg/api
-    - emeritus/bigquery
-    - irx/bigquery
-    - micromasters/app_postgres
-    - mitxonline/app_postgres
-    - ocw/app_postgres
-    - xpro/app_postgres
-    owner: data_team
+    meta:
+      qa_branches:
+      - edxorg/api
+      - emeritus/bigquery
+      - irx/bigquery
+      - micromasters/app_postgres
+      - mitxonline/app_postgres
+      - ocw/app_postgres
+      - xpro/app_postgres
+      owner: data_team
   columns:
   - name: course_pk
     description: >
@@ -37,7 +37,8 @@ models:
       for SCD2; also filter on is_current.
     tests:
     - unique:
-        where: "is_current = true"
+        config:
+          where: "is_current = true"
     - not_null
     config:
       meta:
@@ -75,8 +76,9 @@ models:
     tests:
     - not_null
     - accepted_values:
-        values: ['mitxonline', 'mitxpro', 'edxorg', 'ocw', 'residential', 'bootcamps',
-          'emeritus', 'global_alumni']
+        arguments:
+          values: ['mitxonline', 'mitxpro', 'edxorg', 'ocw', 'residential', 'bootcamps',
+            'emeritus', 'global_alumni']
     config:
       meta:
         openmetadata:
@@ -102,10 +104,12 @@ models:
   tests:
       # Ensure only one current record per (primary_platform, course_readable_id)
   - dbt_utils.unique_combination_of_columns:
-      combination_of_columns:
-      - primary_platform
-      - course_readable_id
-      where: "is_current = true"
+      arguments:
+        combination_of_columns:
+        - primary_platform
+        - course_readable_id
+      config:
+        where: "is_current = true"
 
 unit_tests:
 - name: test_dim_course_expires_synthesized_course_once_xpro_holds_the_code

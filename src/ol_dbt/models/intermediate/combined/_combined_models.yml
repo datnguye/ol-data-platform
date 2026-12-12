@@ -551,8 +551,9 @@ models:
     - not_null
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [courserun_readable_id, coursestructure_xml_block_id, coursestructure_xml_block_type,
-        coursestructure_xml_retrieved_at]
+      arguments:
+        column_list: [courserun_readable_id, coursestructure_xml_block_id, coursestructure_xml_block_type,
+          coursestructure_xml_retrieved_at]
 
 unit_tests:
 - name: test_int__combined__courserun_enrollments_resolves_one_xpro_run_per_external_code

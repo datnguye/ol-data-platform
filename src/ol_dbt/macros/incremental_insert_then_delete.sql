@@ -55,7 +55,7 @@
     {%- set dest_cols_csv = get_quoted_csv(arg_dict["dest_columns"] | map(attribute="name")) -%}
     {%- set unique_key = config.require('unique_key') -%}
     {%- set unique_keys = [unique_key] if unique_key is string else unique_key -%}
-    {%- set version_column = config.require('build_version_column') -%}
+    {%- set version_column = (config.get('meta') or {}).get('build_version_column') or config.require('build_version_column') -%}
     {%- if arg_dict["incremental_predicates"] -%}
         {{ exceptions.raise_compiler_error("insert_then_delete does not support incremental_predicates.") }}
     {%- endif -%}

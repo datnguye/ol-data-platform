@@ -7,8 +7,9 @@ models:
     OCW course resources (files, external resources, video, image) sourced from
     int__ocw__resources. One row per (course_uuid, resource_uuid). The raw metadata
     JSON is excluded; its useful fields are surfaced as scalar columns.
-  meta:
-    owner: data_team
+  config:
+    meta:
+      owner: data_team
   columns:
   - name: course_uuid
     description: str, UUID of the course containing the resource
@@ -121,6 +122,7 @@ models:
     description: str, transcript file of the video resource
   tests:
   - dbt_utils.unique_combination_of_columns:
-      combination_of_columns:
-      - course_uuid
-      - resource_uuid
+      arguments:
+        combination_of_columns:
+        - course_uuid
+        - resource_uuid

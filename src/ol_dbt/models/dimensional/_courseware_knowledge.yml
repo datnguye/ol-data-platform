@@ -22,8 +22,9 @@ models:
     description: str, dim_course_run.courserun_pk
     tests:
     - relationships:
-        to: ref('dim_course_run')
-        field: courserun_pk
+        arguments:
+          to: ref('dim_course_run')
+          field: courserun_pk
   - name: scope_block_fk
     description: str, dim_course_content.content_block_pk of the sequential; null
       for the context and materials scopes
@@ -124,8 +125,9 @@ models:
     tests:
     - not_null
     - relationships:
-        to: ref('dim_courseware_extraction')
-        field: courseware_extraction_pk
+        arguments:
+          to: ref('dim_courseware_extraction')
+          field: courseware_extraction_pk
   - name: courserun_fk
     description: str, dim_course_run.courserun_pk
   - name: scope_block_fk
@@ -148,8 +150,9 @@ models:
     description: str, the kind of claim
     tests:
     - accepted_values:
-        values: [concept, skill, assumed_knowledge, assessment_expectation, learning_outcome,
-          declared_prerequisite, audience]
+        arguments:
+          values: [concept, skill, assumed_knowledge, assessment_expectation, learning_outcome,
+            declared_prerequisite, audience]
   - name: label
     description: str, the model's canonical label; the statement for outcomes and
       audience
@@ -187,7 +190,8 @@ models:
       views; every claim is proposed until review exists.
     tests:
     - accepted_values:
-        values: [proposed, accepted, rejected]
+        arguments:
+          values: [proposed, accepted, rejected]
   - name: extracted_at
     description: timestamp, when the extraction returned
 
@@ -213,8 +217,9 @@ models:
     description: str, tfact_courseware_claim.courseware_claim_pk
     tests:
     - relationships:
-        to: ref('tfact_courseware_claim')
-        field: courseware_claim_pk
+        arguments:
+          to: ref('tfact_courseware_claim')
+          field: courseware_claim_pk
   - name: content_block_fk
     description: str, dim_course_content.content_block_pk of the cited block; null
       when the source is an exported file (about page, document)
@@ -233,7 +238,8 @@ models:
     description: str, exact, fuzzy, unverified or unknown_source
     tests:
     - accepted_values:
-        values: [exact, fuzzy, unverified, unknown_source]
+        arguments:
+          values: [exact, fuzzy, unverified, unknown_source]
   - name: char_start
     description: int, offset of an exact or fuzzy match in the source text
   - name: char_end
@@ -282,27 +288,31 @@ models:
     description: str, active, merged or deprecated
     tests:
     - accepted_values:
-        values: [active, merged, deprecated]
+        arguments:
+          values: [active, merged, deprecated]
   - name: merged_into_concept_fk
     description: str, for a merged concept, the active concept it redirects to
     tests:
     - relationships:
-        to: ref('dim_concept')
-        field: concept_pk
+        arguments:
+          to: ref('dim_concept')
+          field: concept_pk
   - name: split_from_concept_fk
     description: str, for a concept minted as another sense of a label (e.g. "kernel"
       in machine learning, split from the operating systems one), the concept it was
       split from
     tests:
     - relationships:
-        to: ref('dim_concept')
-        field: concept_pk
+        arguments:
+          to: ref('dim_concept')
+          field: concept_pk
   - name: review_status
     description: str, proposed, accepted or rejected. Only accepted concepts reach
       learner-facing views; every concept is proposed until review exists.
     tests:
     - accepted_values:
-        values: [proposed, accepted, rejected]
+        arguments:
+          values: [proposed, accepted, rejected]
   - name: wikidata_qid
     description: str, the concept's Wikidata item; null until concept-level linking
       exists
@@ -343,8 +353,9 @@ models:
     description: str, dim_concept.concept_pk
     tests:
     - relationships:
-        to: ref('dim_concept')
-        field: concept_pk
+        arguments:
+          to: ref('dim_concept')
+          field: concept_pk
   - name: concept_label_key
     description: str, the normalized label key
   - name: alias
@@ -382,19 +393,22 @@ models:
       builds_on and practiced_with, the lower id otherwise
     tests:
     - relationships:
-        to: ref('dim_concept')
-        field: concept_pk
+        arguments:
+          to: ref('dim_concept')
+          field: concept_pk
     # builds_on rows are observations, so a cycle among passing edges is a signal
     # to review, not a broken contract
     - acyclic:
-        to_column: to_concept_fk
+        arguments:
+          to_column: to_concept_fk
         config:
           severity: warn
           where: relation = 'builds_on' and passes_support_rule
     # a hierarchy is a strict partial order; the cycle rule holds broader to one
     - acyclic:
         name: bridge_concept_relation_broader_acyclic
-        to_column: to_concept_fk
+        arguments:
+          to_column: to_concept_fk
         config:
           where: relation = 'broader' and passes_support_rule
   - name: to_concept_fk
@@ -402,13 +416,15 @@ models:
       id
     tests:
     - relationships:
-        to: ref('dim_concept')
-        field: concept_pk
+        arguments:
+          to: ref('dim_concept')
+          field: concept_pk
   - name: relation
     description: str, the relation
     tests:
     - accepted_values:
-        values: [broader, builds_on, practiced_with, close, complements, related]
+        arguments:
+          values: [broader, builds_on, practiced_with, close, complements, related]
   - name: relation_family
     description: str, hierarchy, sequence, practice, equivalence or association
   - name: courserun_support
@@ -469,8 +485,9 @@ models:
     tests:
     - not_null
     - dbt_expectations.expect_column_values_to_be_between:
-        min_value: 0
-        max_value: 1
+        arguments:
+          min_value: 0
+          max_value: 1
   - name: is_adjudicated
     description: boolean, whether resolution adjudication proposed the edge
   - name: has_sequence_evidence
@@ -504,7 +521,8 @@ models:
       its bound (32 edges) without ruling a longer cycle out
     tests:
     - accepted_values:
-        values: [insufficient_support, contested_direction, hierarchy_cycle, hierarchy_cycle_unresolved]
+        arguments:
+          values: [insufficient_support, contested_direction, hierarchy_cycle, hierarchy_cycle_unresolved]
 
 - name: dim_concept_community
   description: Neighbourhoods of related concepts from the newest graph run, with
@@ -545,14 +563,16 @@ models:
     - unique
     - not_null
     - relationships:
-        to: ref('dim_concept')
-        field: concept_pk
+        arguments:
+          to: ref('dim_concept')
+          field: concept_pk
   - name: community_fk
     description: str, dim_concept_community.community_pk
     tests:
     - relationships:
-        to: ref('dim_concept_community')
-        field: community_pk
+        arguments:
+          to: ref('dim_concept_community')
+          field: community_pk
   - name: component_index
     description: int, the concept's connected component in the association graph,
       valid within one graph run
@@ -577,7 +597,8 @@ models:
     description: str, the graph run these rows come from
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [concept_fk, graph_run_id]
+      arguments:
+        column_list: [concept_fk, graph_run_id]
 
 - name: afact_concept_graph_run
   description: One row per concept graph run, for tracking size, sparsity, connectivity,
@@ -663,14 +684,16 @@ models:
     description: str, dim_concept.concept_pk
     tests:
     - relationships:
-        to: ref('dim_concept')
-        field: concept_pk
+        arguments:
+          to: ref('dim_concept')
+          field: concept_pk
   - name: relation
     description: str, the relation
     tests:
     - accepted_values:
-        values: [teaches, reviews, uses, mentions, assesses, requires, requires_concurrently,
-          recommends]
+        arguments:
+          values: [teaches, reviews, uses, mentions, assesses, requires, requires_concurrently,
+            recommends]
   - name: requirement_source
     description: str, declared or inferred for requires, declared for requires_concurrently
       (a stated corequisite) and recommends (stated recommended background); null
@@ -713,7 +736,8 @@ models:
       teaches the tool never changes it
     tests:
     - accepted_values:
-        values: [assumed, introduced, unresolved]
+        arguments:
+          values: [assumed, introduced, unresolved]
   - name: passes_support_rule
     description: boolean, whether the relation passes the support rule, which filters
       noise and does not accept it; inferred requires needs the courseware_prerequisite_*
@@ -726,7 +750,8 @@ models:
       when the requirement fails the support rule
     tests:
     - accepted_values:
-        values: [insufficient_support, contested_direction]
+        arguments:
+          values: [insufficient_support, contested_direction]
 
 - name: bridge_courserun_prerequisite_coverage
   description: Experimental preparation evidence, not a readiness verdict. Which other
@@ -750,8 +775,9 @@ models:
     tests:
     - not_null
     - relationships:
-        to: ref('bridge_courserun_concept')
-        field: courserun_concept_pk
+        arguments:
+          to: ref('bridge_courserun_concept')
+          field: courserun_concept_pk
   - name: platform
     description: str, the requiring run's platform
   - name: courserun_readable_id
@@ -785,7 +811,8 @@ models:
     tests:
     - not_null
     - accepted_values:
-        values: [direct, close, narrower]
+        arguments:
+          values: [direct, close, narrower]
   - name: provider_relation
     description: str, direct and close only, teaches when the provider teaches the
       matched concept, reviews when it only reviews it (which can assume it is known)
@@ -827,27 +854,31 @@ models:
     tests:
     - not_null
     - relationships:
-        to: ref('dim_concept')
-        field: concept_pk
+        arguments:
+          to: ref('dim_concept')
+          field: concept_pk
   - name: to_concept_fk
     description: str, dim_concept.concept_pk of the prerequisite concept
     tests:
     - not_null
     - relationships:
-        to: ref('dim_concept')
-        field: concept_pk
+        arguments:
+          to: ref('dim_concept')
+          field: concept_pk
   - name: min_depth
     description: int, the fewest approved builds_on hops between the two; 1 is an
       approved builds_on edge
     tests:
     - not_null
     - dbt_expectations.expect_column_values_to_be_between:
-        min_value: 1
+        arguments:
+          min_value: 1
   - name: graph_run_id
     description: str, the graph run these rows come from
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [from_concept_fk, to_concept_fk]
+      arguments:
+        column_list: [from_concept_fk, to_concept_fk]
 
 - name: bridge_courserun_prerequisite_path
   description: Experimental preparation candidates for a course run, not validated
@@ -875,15 +906,17 @@ models:
     tests:
     - not_null
     - relationships:
-        to: ref('dim_course_run')
-        field: courserun_pk
+        arguments:
+          to: ref('dim_course_run')
+          field: courserun_pk
   - name: concept_fk
     description: str, dim_concept.concept_pk, the prerequisite concept
     tests:
     - not_null
     - relationships:
-        to: ref('dim_concept')
-        field: concept_pk
+        arguments:
+          to: ref('dim_concept')
+          field: concept_pk
   - name: prerequisite_depth
     description: int, 1 for a concept the run requires (bridge_courserun_concept requires,
       passing the support rule), 1 plus the bridge_concept_prerequisite_closure min_depth
@@ -897,7 +930,8 @@ models:
     tests:
     - not_null
     - accepted_values:
-        values: [declared, inferred, builds_on]
+        arguments:
+          values: [declared, inferred, builds_on]
   - name: required_concept_count
     description: int, the run's requirements that are or build on this concept
     tests:
@@ -911,15 +945,17 @@ models:
     description: str, dim_course_run.courserun_pk of the providing run
     tests:
     - relationships:
-        to: ref('dim_course_run')
-        field: courserun_pk
+        arguments:
+          to: ref('dim_course_run')
+          field: courserun_pk
   - name: match_type
     description: str, direct (teaches or reviews the concept), close (a close equivalent)
       or, for requirements only, narrower (a narrower match in bridge_courserun_prerequisite_coverage),
       the first that applies
     tests:
     - accepted_values:
-        values: [direct, close, narrower]
+        arguments:
+          values: [direct, close, narrower]
   - name: provider_scope_count
     description: int, the provider's scopes teaching or reviewing the concept (direct)
       or its best close equivalent (close), a scope that does both counted once; null
@@ -963,8 +999,9 @@ models:
     tests:
     - not_null
     - relationships:
-        to: ref('dim_concept')
-        field: concept_pk
+        arguments:
+          to: ref('dim_concept')
+          field: concept_pk
   - name: scope_id
     description: str, the sequential's block id, or 'context' or 'materials'
   - name: scope_kind

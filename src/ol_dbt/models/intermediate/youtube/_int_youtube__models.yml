@@ -25,7 +25,8 @@ models:
     tests:
     - not_null
     - accepted_values:
-        values: [ocw, youtube]
+        arguments:
+          values: [ocw, youtube]
   - name: transcript_text
     description: str, the transcript text. From OCW, the text Tika extracted from
       the transcript file; from YouTube, the track's cues, one per line.

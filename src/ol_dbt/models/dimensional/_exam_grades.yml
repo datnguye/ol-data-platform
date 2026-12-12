@@ -98,8 +98,9 @@ models:
     tests:
     - not_null
     - relationships:
-        to: ref('dim_course')
-        field: course_pk
+        arguments:
+          to: ref('dim_course')
+          field: course_pk
   - name: courserun_fk
     data_type: varchar
     description: >
@@ -110,9 +111,11 @@ models:
         config:
           where: examrun_readable_id is not null
     - relationships:
-        to: ref('dim_course_run')
-        field: courserun_pk
-        where: courserun_fk is not null
+        arguments:
+          to: ref('dim_course_run')
+          field: courserun_pk
+        config:
+          where: courserun_fk is not null
   - name: examrun_created_on
     data_type: varchar
     description: >
@@ -172,8 +175,9 @@ models:
     tests:
     - not_null
     - relationships:
-        to: ref('dim_exam_run')
-        field: exam_run_pk
+        arguments:
+          to: ref('dim_exam_run')
+          field: exam_run_pk
   - name: user_fk
     data_type: varchar
     description: >
@@ -189,17 +193,20 @@ models:
         config:
           severity: warn
     - relationships:
-        to: ref('dim_user')
-        field: user_pk
-        where: user_fk is not null
+        arguments:
+          to: ref('dim_user')
+          field: user_pk
+        config:
+          where: user_fk is not null
   - name: platform_fk
     data_type: varchar
     description: str, foreign key to dim_platform for the system the grade came from
     tests:
     - not_null
     - relationships:
-        to: ref('dim_platform')
-        field: platform_pk
+        arguments:
+          to: ref('dim_platform')
+          field: platform_pk
   - name: platform
     data_type: varchar
     description: str, the system the grade came from, micromasters or mitxonline

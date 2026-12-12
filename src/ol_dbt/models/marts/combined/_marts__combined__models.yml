@@ -1303,7 +1303,8 @@ models:
       Null for xpro, whose deletes are not tracked.
     tests:
     - not_null:
-        where: "platform = 'MITx Online'"
+        config:
+          where: "platform = 'MITx Online'"
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
       arguments:

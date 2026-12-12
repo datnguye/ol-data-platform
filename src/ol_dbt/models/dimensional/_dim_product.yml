@@ -8,11 +8,13 @@ models:
     Products can be for course runs or programs. Tracks price changes over time.
   tests:
   - dbt_utils.unique_combination_of_columns:
-      combination_of_columns:
-      - source_product_id
-      - platform
-      - is_current
-      where: "is_current = true"
+      arguments:
+        combination_of_columns:
+        - source_product_id
+        - platform
+        - is_current
+      config:
+        where: "is_current = true"
   config:
     meta:
       qa_branches:
@@ -40,14 +42,16 @@ models:
     description: Foreign key to dim_course_run (if product is for a course)
     tests:
     - relationships:
-        to: ref('dim_course_run')
-        field: courserun_pk
+        arguments:
+          to: ref('dim_course_run')
+          field: courserun_pk
   - name: program_fk
     description: Foreign key to dim_program (if product is for a program)
     tests:
     - relationships:
-        to: ref('dim_program')
-        field: program_pk
+        arguments:
+          to: ref('dim_program')
+          field: program_pk
   - name: platform_fk
     description: Foreign key to dim_platform, resolved from the platform string
   - name: platform
@@ -61,15 +65,17 @@ models:
     tests:
     - not_null
     - accepted_values:
-        values: ['USD']
+        arguments:
+          values: ['USD']
   - name: product_is_active
     description: Boolean indicating if product is currently active/purchasable
   - name: created_date_key
     description: Foreign key to dim_date for product creation date
     tests:
     - relationships:
-        to: ref('dim_date')
-        field: date_key
+        arguments:
+          to: ref('dim_date')
+          field: date_key
   - name: effective_date
     description: SCD Type 2 effective timestamp
     tests:

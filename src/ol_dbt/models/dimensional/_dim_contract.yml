@@ -27,8 +27,9 @@ models:
     description: Foreign key to dim_organization.organization_pk.
     tests:
     - relationships:
-        to: ref('dim_organization')
-        field: organization_pk
+        arguments:
+          to: ref('dim_organization')
+          field: organization_pk
   - name: b2b_contract_name
     description: Human-readable name of the contract.
     tests:

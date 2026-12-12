@@ -207,7 +207,8 @@ sources:
       description: str, JSON list of concept labels an assessment or outcome names
     tests:
     - dbt_expectations.expect_compound_columns_to_be_unique:
-        column_list: [extraction_key, claim_ordinal]
+        arguments:
+          column_list: [extraction_key, claim_ordinal]
   - name: courseware_claim_evidence
     config:
       meta:
@@ -856,7 +857,8 @@ sources:
       description: int, courses whose source-eligible run relates to the concept
     tests:
     - dbt_expectations.expect_compound_columns_to_be_unique:
-        column_list: [release_id, concept_id]
+        arguments:
+          column_list: [release_id, concept_id]
   - name: courseware_release_resource_knowledge
     config:
       meta:
@@ -900,7 +902,8 @@ sources:
       description: str, markdown rendered from the arrays in this row
     tests:
     - dbt_expectations.expect_compound_columns_to_be_unique:
-        column_list: [release_id, etl_source, readable_id]
+        arguments:
+          column_list: [release_id, etl_source, readable_id]
   - name: courseware_release_resource_concept
     config:
       meta:
@@ -934,7 +937,8 @@ sources:
       description: int, the first scope in the run that supports the relation
     tests:
     - dbt_expectations.expect_compound_columns_to_be_unique:
-        column_list: [release_id, etl_source, readable_id, concept_id, relation, requirement_source]
+        arguments:
+          column_list: [release_id, etl_source, readable_id, concept_id, relation, requirement_source]
   - name: courseware_release_publication
     config:
       meta:

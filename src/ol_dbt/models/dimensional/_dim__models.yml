@@ -280,7 +280,8 @@ models:
     tests:
     - not_null
     - accepted_values:
-        values: ["mitxonline", "mitxpro", "edxorg", "residential"]
+        arguments:
+          values: ["mitxonline", "mitxpro", "edxorg", "residential"]
   - name: courserun_readable_id
     description: string, the edX course ID formatted as course-v1:{org}+{course code}+{run_tag}
       for courses on MITxOnline, xPro and Residential platform, {org}/{course}/{run_tag}
@@ -389,8 +390,9 @@ models:
     tests:
     - not_null
     - accepted_values:
-        values: ['global', 'mitlearn', 'mitxonline', 'edxorg', 'micromasters', 'mitxpro',
-          'residential', 'bootcamps', 'emeritus', 'global_alumni', 'email']
+        arguments:
+          values: ['global', 'mitlearn', 'mitxonline', 'edxorg', 'micromasters', 'mitxpro',
+            'residential', 'bootcamps', 'emeritus', 'global_alumni', 'email']
   - name: user_global_id
     data_type: varchar
     description: string, a unique identifier for the user across all platforms
@@ -619,8 +621,9 @@ models:
       users have no name unless their accounts are linked on MicroMasters or MIT Learn.
     tests:
     - dbt_utils.expression_is_true:
-        expression: is null or (trim(full_name) <> '' and full_name not like '{''givenName%'
-          and full_name not like '{"givenName%')
+        arguments:
+          expression: is null or (trim(full_name) <> '' and full_name not like '{''givenName%'
+            and full_name not like '{"givenName%')
         config:
           error_if: '>0'
     config:
@@ -1063,11 +1066,12 @@ models:
     # warn until the post-cutover full refresh clears the user_fk values this table
     # persisted under the old email-derived key; raise to error afterwards.
     - relationships:
-        to: ref('dim_user')
-        field: user_pk
-        where: "user_fk is not null"
+        arguments:
+          to: ref('dim_user')
+          field: user_pk
         config:
           severity: warn
+          where: "user_fk is not null"
   - name: openedx_user_id
     description: int, user ID on the corresponding open edX platform
     tests:
@@ -1144,7 +1148,8 @@ models:
     tests:
     - not_null
     - accepted_values:
-        values: ['tracking_log', 'studentmodule']
+        arguments:
+          values: ['tracking_log', 'studentmodule']
 - name: tfact_studentmodule_problems
   description: >
     Transactional fact table for studentmodule problem submissions. Each row represents
@@ -1177,11 +1182,12 @@ models:
     # warn until the post-cutover full refresh clears the user_fk values this table
     # persisted under the old email-derived key; raise to error afterwards.
     - relationships:
-        to: ref('dim_user')
-        field: user_pk
-        where: "user_fk is not null"
+        arguments:
+          to: ref('dim_user')
+          field: user_pk
         config:
           severity: warn
+          where: "user_fk is not null"
   - name: platform
     description: string, platform name (mitxonline, mitxpro, residential)
   - name: openedx_user_id
@@ -1649,9 +1655,10 @@ models:
     by a surrogate key derived from the source platform and source discount ID.
   tests:
   - dbt_utils.unique_combination_of_columns:
-      combination_of_columns:
-      - source_discount_id
-      - platform_code
+      arguments:
+        combination_of_columns:
+        - source_discount_id
+        - platform_code
   config:
     meta:
       qa_branches:
@@ -1684,9 +1691,11 @@ models:
       percentage, fixed_amount or fixed_price. Null for a paid-amount-off discount.
     tests:
     - relationships:
-        to: ref('dim_discount_type')
-        field: discount_type_code
-        where: "discount_type_code is not null"
+        arguments:
+          to: ref('dim_discount_type')
+          field: discount_type_code
+        config:
+          where: "discount_type_code is not null"
   - name: discount_amount
     description: decimal, numeric amount of the discount (percentage or dollar value
       depending on discount_type). For percent-off and MicroMasters percent-discount
@@ -1717,7 +1726,8 @@ models:
       history recorded. Null for mitxpro and micromasters, whose deletes are not tracked.
     tests:
     - not_null:
-        where: "platform_code = 'mitxonline'"
+        config:
+          where: "platform_code = 'mitxonline'"
 
 - name: dim_tax_rate
   description: Dimension table of tax rates by country. Each row represents the tax
@@ -1796,7 +1806,8 @@ models:
     tests:
     - not_null
     - accepted_values:
-        values: ['Night', 'Morning', 'Afternoon', 'Evening']
+        arguments:
+          values: ['Night', 'Morning', 'Afternoon', 'Evening']
 
 - name: afact_learner_courserun_daily_activity
   description: >
@@ -1876,8 +1887,9 @@ models:
     tests:
     - not_null
     - relationships:
-        to: ref('dim_user')
-        field: user_pk
+        arguments:
+          to: ref('dim_user')
+          field: user_pk
         config:
           severity: warn
     config:
@@ -1913,8 +1925,9 @@ models:
     tests:
     - not_null
     - relationships:
-        to: ref('dim_date')
-        field: date_key
+        arguments:
+          to: ref('dim_date')
+          field: date_key
     config:
       meta:
         openmetadata:

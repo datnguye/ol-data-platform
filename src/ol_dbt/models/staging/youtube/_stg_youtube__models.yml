@@ -62,7 +62,8 @@ models:
     video.
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [playlist_id, video_id]
+      arguments:
+        column_list: [playlist_id, video_id]
   columns:
   - name: playlist_id
     description: str, YouTube's playlist id
@@ -115,8 +116,9 @@ models:
     on YouTube keeps its last text here.
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [video_id, transcript_language_code, transcript_is_generated]
-      ignore_row_if: any_value_is_missing
+      arguments:
+        column_list: [video_id, transcript_language_code, transcript_is_generated]
+        ignore_row_if: any_value_is_missing
   columns:
   - name: video_id
     description: str, YouTube's video id
@@ -144,7 +146,8 @@ models:
       forbidden or failed
     tests:
     - accepted_values:
-        values: [fetched, none, unavailable, forbidden, failed]
+        arguments:
+          values: [fetched, none, unavailable, forbidden, failed]
   - name: transcript_text
     description: str, the track's cue text, one cue per line; null on a status row
   - name: transcript_listed_tracks

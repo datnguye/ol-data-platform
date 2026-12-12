@@ -1,8 +1,10 @@
 {{ config(
     materialized='materialized_view',
-    distributed_by=['organization_key'],
     buckets=8,
-    refresh_method='manual',
+    **({
+        'distributed_by': ['organization_key'],
+        'refresh_method': 'manual'
+    } if target.type != 'duckdb' else {})
 ) }}
 
 -- Grain: org x contract x course_run. Refreshed by lakehouse's b2b_analytics/starrocks_mv_refresh asset.

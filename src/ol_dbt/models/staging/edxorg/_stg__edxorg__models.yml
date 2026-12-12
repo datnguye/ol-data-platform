@@ -810,8 +810,9 @@ models:
     - not_null
   tests:
   - dbt_expectations.expect_compound_columns_to_be_unique:
-      column_list: [courserun_readable_id, coursestructure_xml_block_id, coursestructure_xml_block_type,
-        coursestructure_xml_retrieved_at]
+      arguments:
+        column_list: [courserun_readable_id, coursestructure_xml_block_id, coursestructure_xml_block_type,
+          coursestructure_xml_retrieved_at]
 
 - name: stg__edxorg__s3__user
   description: edx.org user data

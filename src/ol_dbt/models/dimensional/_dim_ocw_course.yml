@@ -7,8 +7,9 @@ models:
     OCW-specific course attributes that are not part of the conformed dim_course
     (term, year, level, publish state, learning resource types, etc.). One row per
     OCW course, keyed by course_readable_id; extends dim_course for OCW.
-  meta:
-    owner: data_team
+  config:
+    meta:
+      owner: data_team
   columns:
   - name: course_readable_id
     description: >

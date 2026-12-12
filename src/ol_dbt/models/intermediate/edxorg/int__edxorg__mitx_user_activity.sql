@@ -3,7 +3,9 @@
     unique_key=['user_username', 'useractivity_context_object', 'useractivity_event_source',
     'useractivity_event_type', 'useractivity_event_object', 'useractivity_timestamp'],
     incremental_strategy='delete+insert',
-    views_enabled=false
+    **({
+        'views_enabled': false
+    } if target.type != 'duckdb' else {})
 ) }}
 
 select

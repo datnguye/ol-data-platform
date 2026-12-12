@@ -93,7 +93,8 @@ models:
       to 1. May be null for future enrollments that have not yet started.
     tests:
     - not_null:
-        where: "courseruncertificate_created_on is not null"
+        config:
+          where: "courseruncertificate_created_on is not null"
   - name: courserungrade_is_passing
     description: boolean, indicating whether the user has passed the passing score
       set for this course on edX.org or MITxOnline or xPro

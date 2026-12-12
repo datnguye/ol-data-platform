@@ -75,10 +75,11 @@ models:
         - user_global_id
   tests:
   - dbt_utils.unique_combination_of_columns:
-      combination_of_columns:
-      - contract_pk
-      - courserun_pk
-      - user_pk
+      arguments:
+        combination_of_columns:
+        - contract_pk
+        - courserun_pk
+        - user_pk
       config:
         severity: warn
   columns:
@@ -297,9 +298,10 @@ models:
         - user_global_id
   tests:
   - dbt_utils.unique_combination_of_columns:
-      combination_of_columns:
-      - organization_key
-      - user_pk
+      arguments:
+        combination_of_columns:
+        - organization_key
+        - user_pk
       config:
         severity: warn
   columns:
@@ -431,9 +433,10 @@ models:
     row for each. Manual-refresh materialized view.
   tests:
   - dbt_utils.unique_combination_of_columns:
-      combination_of_columns:
-      - contract_pk
-      - courserun_pk
+      arguments:
+        combination_of_columns:
+        - contract_pk
+        - courserun_pk
       config:
         severity: warn
   columns:
@@ -527,10 +530,11 @@ models:
     manual-refresh materialized view.
   tests:
   - dbt_utils.unique_combination_of_columns:
-      combination_of_columns:
-      - contract_pk
-      - courserun_pk
-      - user_pk
+      arguments:
+        combination_of_columns:
+        - contract_pk
+        - courserun_pk
+        - user_pk
       config:
         severity: warn
   columns:

@@ -264,7 +264,8 @@ seeds:
         error_if: ">0"
   # A row naming both would tie with the run's own row the same way.
   - dbt_utils.expression_is_true:
-      expression: course_readable_id is null or courserun_readable_id is null
+      arguments:
+        expression: course_readable_id is null or courserun_readable_id is null
       config:
         error_if: ">0"
   columns:
